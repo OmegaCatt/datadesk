@@ -28,7 +28,6 @@ jobs:
       - run: pnpm qa:xlsx
       - run: node scripts/qa-formats.mjs
       - run: node scripts/qa-demo.mjs
-      - run: node scripts/qa-portfolio.mjs
       - run: pnpm build
       - uses: actions/upload-artifact@v7
         if: always()
@@ -38,6 +37,4 @@ jobs:
             docs/guide*.png
             docs/preview-xlsx.png
             docs/demo*.png
-            docs/portfolio*.png
-            docs/portfolio-qa.json
           retention-days: 7

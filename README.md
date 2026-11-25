@@ -12,8 +12,6 @@ Porovná objednávky se zásilkami, ukáže nesrovnalosti a připraví Excel rep
 
 Skutečný průchod aplikací s českými titulky a viditelnou myší. Kliknutím na náhled stáhnete video MP4; po stažení jej otevřete v běžném přehrávači videa. Samotnou aplikaci není potřeba instalovat. [Soubor MP4 na GitHubu](https://github.com/OmegaCatt/datadesk/blob/main/docs/videos/datadesk.mp4).
 
-**[Prohlédnout veřejnou ukázku](https://omegacatt.github.io/datadesk/portfolio/#datadesk)** - bez instalace a přihlášení.
-
 **[Otevřít živou aplikaci](https://omegacatt.github.io/datadesk/)** - můžete si ji rovnou vyzkoušet v prohlížeči.
 
 ## Spuštění krok za krokem (Windows)
@@ -50,11 +48,11 @@ Pískové a grafitové pracovní rozhraní s okrovým akcentem. Dekorativní gra
 
 **Kontrola kvality dat a párování objednávek se zásilkami.** Ze dvou CSV/XLSX exportů vzniknou dohledatelné nálezy, kontrolní případ, Excel report a reprodukovatelná SQL analýza.
 
-[Veřejná funkční aplikace](https://omegacatt.github.io/datadesk/) · [Galerie serverových projektů](https://omegacatt.github.io/datadesk/portfolio/) (označené záznamy) · [CI](https://github.com/OmegaCatt/datadesk/actions/workflows/ci.yml)
+[Veřejná funkční aplikace](https://omegacatt.github.io/datadesk/) · [CI](https://github.com/OmegaCatt/datadesk/actions/workflows/ci.yml)
 
 ## Ukázka za dvě minuty
 
-V aplikaci otevřete „Krátký průchod od chyby k reportu“: nález → původní řádky → poznámka → zdroje → skutečný Excel report. Tlačítka používají právě načtený případ a nepřepisují vlastní data. Bezchybný scénář nevytváří ukázkovou chybu. [Portfolio](https://omegacatt.github.io/datadesk/portfolio/) staví vedle sebe tři hlavní pracovní situace; ostatní projekty zůstávají rozbalitelné.
+V aplikaci otevřete „Krátký průchod od chyby k reportu“: nález → původní řádky → poznámka → zdroje → skutečný Excel report. Tlačítka používají právě načtený případ a nepřepisují vlastní data. Bezchybný scénář nevytváří ukázkovou chybu.
 
 ## Pracovní postup
 
@@ -112,7 +110,6 @@ python -m unittest discover -s analysis -v
 node scripts/qa-xlsx.mjs
 node scripts/qa-formats.mjs
 node scripts/qa-demo.mjs
-node scripts/qa-portfolio.mjs
 pnpm build
 ```
 
@@ -131,6 +128,6 @@ A fictional-data reconciliation app with source-row findings, CSV/XLSX imports, 
 
 XLSX runs in bounded module workers with a locally vendored SheetJS build; formulas/macros/external links are rejected. Original values and date-interpretation metadata are retained. Case restoration validates and recalculates instead of trusting saved results. Python/SQL adds monthly amounts, open findings and cross-run transitions. Reports refresh by regeneration, not native Power Query.
 
-A guided walkthrough opens a real finding, preserves source data and exports the actual workbook. The portfolio gallery presents three main cases, two live apps and a clearly labelled local CompanyAtlas recording with captions.
+A guided walkthrough opens a real finding, preserves source data and exports the actual workbook.
 
 Use the public GitHub Pages app or node scripts/serve.mjs (4173). No LLM, API keys or upload service. 46 Node and 9 Python tests plus browser QA, including the full public XLSX workflow, passed. Company adoption needs agreed source contracts, ownership of corrections, shared access/audit/retention and a tested connector. Review notes are not data repair or a tamper-proof approval system.

@@ -1,3 +1,9 @@
+# Rozhodnutí: konec společné galerie — 25. 11. 2026
+
+Nový pokyn uživatele nahrazuje starší rozhodnutí uchovávat společnou galerii. Odkaz na vlastní živou aplikaci zůstává; video každé aplikace se nadále uchovává v jejím repozitáři. Pět serverových projektů nemá veřejně nasazenou živou verzi a nebude se tak prezentovat. Historické poznámky níže popisují předchozí stav.
+
+---
+
 # 16. 11. 2026 — VID-9: schválená publikace u jednotlivých aplikací
 
 Uživatel nyní požádal o nahrání všech sedmi videí na GitHub. Tím se nahrazuje předchozí odklad zaznamenaný níže. Samostatné MP4 mají klikací náhled, délku a informaci o tichém záznamu blízko začátku README, před instalací. Zachovat schválené soubory a jejich původní zdrojové commity; nevytvářet novou galerii. Publikovat pouze explicitně vymezené mediální soubory a dokumentaci, zbytek workspace a nesouvisející změny ponechat místní.
