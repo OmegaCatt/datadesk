@@ -1,3 +1,7 @@
+# Barvy navigace · 16. 12. 2026
+
+V levém panelu jsou obrysy a indikátory modré. Rozložení i výpočty zůstaly stejné. Prošlo 46 testů Node.js, 9 testů Pythonu, sestavení a tři prohlížečové sady. V části Kontrolní pravidla byly ověřeny barvy ikon a rámečku loga.
+
 # Pracovní přehled a náhledy · 15. 12. 2026
 
 Aktuální ukázka v README vede přímo do aplikace. Návod ukazuje přechod od neshody k řádkům zdroje a exportu. Níže zůstávají historické záznamy.
