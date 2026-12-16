@@ -1,10 +1,10 @@
-# VID-9: samostatná video ukázka — 16. 11. 2026
+# Ověření pracovní plochy · 16. 12. 2026
 
-[Video, scénář a omezení](VIDEO.md). MP4 47.40 s, Full HD 1920×1080 / 25 fps, H.264/yuv420p, bez audio stopy, české titulky v obrazu, viditelná myš a zvýrazněná skutečná kliknutí. Zdrojový commit aplikace `84b5d5cdd1d52408954b21cc6b44a7a92f7b7036`; kontrolované výsledky a otisky jsou v [metadatech](videos/datadesk-recording.json).
+46 testů v Node.js a 9 v Pythonu. Prošlo sestavení, měření výkonu, import CSV a XLSX, kontrola zdrojových řádků a export pěti listů do Excelu.
 
-Před publikací prošlo celé dekódování, samostatné přehrání a posun v prohlížeči a kontrola obrazových snímků titulkových úseků a kliknutí. Scénář používá izolovaná fiktivní data a nevolá AI API. Rozměry ukazatele a klikacího kruhu odpovídají ověřenému vzoru CompanyAtlasu; u šesti nových záznamů jsou skutečně vykreslené hodnoty i v metadatech. Výsledek se ověřuje před výsledkovým titulkem.
+Test v Chromiu kontroluje šířky 320, 390, 768 a 1440 px, přístup k nápovědě z klávesnice a návrat fokusu. Na displeji 390 × 844 px musí být první pracovní krok vidět bez posunu. [Počítač](start.png) · [Telefon](start-mobile.png)
 
-Tato mediální etapa nemění obchodní logiku aplikace. Nejde o nové měření kvality AI nebo obecnou záruku správnosti; předchozí unit/browser výsledky níže mají vlastní datum a rozsah. Nové výsledky CI patří k publikačnímu commitu v GitHub Actions.
+Starší výsledky níže platí pro tehdejší verze.
 
 # Regrese DOC-5: fokus po zavření nápovědy - 12. 11. 2026
 

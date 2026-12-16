@@ -14,6 +14,38 @@ export async function verifyLateGuideClose(page){
 export async function verifyGuideLinks(page){
  await page.locator('#guide-tech').click();await page.locator('#guide-dialog').waitFor({state:'visible'});assert.match(await page.locator('#guide-title').innerText(),/Technické informace/);assert.match(await page.locator('#guide-dialog a').getAttribute('href'),/^https:\/\/github.com\/OmegaCatt\/[a-z-]+#readme$/);assert.ok((await page.locator('.guide-content').innerText()).length>200);await page.keyboard.press('Escape');
  await page.locator('#guide-use').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#guide-title').innerText(),/Jak používat/);await page.locator('#guide-close').click();assert.equal(await page.locator('#guide-use').evaluate(e=>document.activeElement===e),true);await verifyLateGuideClose(page);
+ // Ověříme i pracovní plochu po zavření návodu. Široké tabulky se mohou
+ // posouvat uvnitř svého rámu, ale nesmějí rozšířit celou stránku.
+ const original = page.viewportSize();
+ const basket = new URL(page.url()).pathname.endsWith('/basket.html');
+ try {
+   for (const width of [320, 390, 768, 1440]) {
+     await page.setViewportSize({width, height: width < 800 ? 844 : 960});
+     await page.evaluate(async () => {
+       await document.fonts.ready;
+       window.scrollTo(0, 0);
+       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+     });
+     if (width === 1440) {
+       const font = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
+       console.log('Písmo hlavního nadpisu:', font);
+     }
+     const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+     assert.ok(extra <= 0, 'Šířka ' + width + ' px, přesah o ' + extra + ' px');
+     // Telefon má po zavření návodu ukázat i první krok, nejen záhlaví.
+     if (width === 390 && !basket) {
+       const action = await page.locator('#demo-finding').first().boundingBox();
+       assert.ok(action && action.y >= 0 && action.y + action.height <= 844,
+         'První krok je mimo viditelnou část displeje: ' + JSON.stringify(action));
+     }
+     if (!basket && (width === 390 || width === 1440)) {
+       const name = width === 390 ? 'start-mobile.png' : 'start.png';
+       await page.screenshot({path:fileURLToPath(new URL('../docs/' + name, import.meta.url))});
+     }
+   }
+ } finally {
+   await page.setViewportSize(original);
+ }
 }
 export async function verifyGuide(page,{login=false,storageFailure=false}={}){
  await page.locator('#guide-dialog').waitFor({state:'visible'});assert.match(await page.locator('#guide-title').innerText(),/Jak používat/);assert.equal(await page.locator('.guide-content ol li').count(),3);

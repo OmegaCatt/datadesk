@@ -132,7 +132,7 @@ function render() {
   const focus = document.activeElement?.id, selection = document.activeElement?.selectionStart;
   const title = { overview: 'Kontrola objednávek', findings: 'Nalezené problémy', data: 'Zdrojová data', rules: 'Kontrolní pravidla' }[state.view];
   $('page-title').textContent = title;
-  $('page-description').textContent = { overview: 'Najděte nesrovnalosti dřív, než se z nich stanou problémy.', findings: 'Každý nález má vysvětlení, zdroj a prostor pro vaše rozhodnutí.', data: 'Původní záznamy, přesně tak, jak byly načteny.', rules: 'Srozumitelná pravidla. Stejná data, stejný výsledek.' }[state.view];
+  $('page-description').textContent = { overview: 'Porovnejte objednávky se zásilkami a ověřte, kde se liší.', findings: 'Každý nález má vysvětlení, zdroj a prostor pro vaše rozhodnutí.', data: 'Původní záznamy, přesně tak, jak byly načteny.', rules: 'Srozumitelná pravidla. Stejná data, stejný výsledek.' }[state.view];
   document.title = `${title} — DataDesk`;
   $('nav-count').textContent = openCount();
   $('run-description').textContent = `${state.scenario.name} · ${countWord(state.result.stats.orderRows + state.result.stats.shipmentRows, 'vstupní záznam', 'vstupní záznamy', 'vstupních záznamů')} · výpočet ${state.duration.toFixed(1).replace('.', ',')} ms`;

@@ -1,18 +1,16 @@
 # DataDesk
 
-## Rychlá ukázka pro zájemce a HR
+## Co si vyzkoušet
 
 Porovná objednávky se zásilkami, ukáže nesrovnalosti a připraví Excel report.
 
-### Video ukázka
-
-**[Stáhnout video MP4 — 0:47, bez zvuku](https://raw.githubusercontent.com/OmegaCatt/datadesk/main/docs/videos/datadesk.mp4)** · [Co ukázka předvádí](docs/VIDEO.md)
-
-<a href="https://raw.githubusercontent.com/OmegaCatt/datadesk/main/docs/videos/datadesk.mp4"><img src="docs/videos/datadesk-poster.png" alt="Stáhnout video aplikace DataDesk" width="720"></a>
-
-Skutečný průchod aplikací s českými titulky a viditelnou myší. Kliknutím na náhled stáhnete video MP4; po stažení jej otevřete v běžném přehrávači videa. Samotnou aplikaci není potřeba instalovat. [Soubor MP4 na GitHubu](https://github.com/OmegaCatt/datadesk/blob/main/docs/videos/datadesk.mp4).
-
 **[Otevřít živou aplikaci](https://omegacatt.github.io/datadesk/)** - můžete si ji rovnou vyzkoušet v prohlížeči.
+
+Zvolte **1. Otevřít nález**, porovnejte původní řádky objednávky a zásilky a připravte report pro kolegu.
+
+![Kontrola objednávek a zásilek s přehledem neshod](docs/start.png)
+
+[Zobrazení na telefonu](docs/start-mobile.png) · [Průvodce aplikací](docs/guide.png)
 
 ## Spuštění krok za krokem (Windows)
 

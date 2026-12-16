@@ -1,3 +1,7 @@
+# Kontrola objednávek · 15. 12. 2026
+
+Začátek ukázky je dostupný bez otevření nápovědy. Zdrojová data i rozhodnutí jsou nadále oddělené. Po změně vzhledu nahrazují staré nahrávky snímky z testu pracovní plochy na počítači a telefonu. Níže jsou starší rozhodnutí.
+
 # Rozhodnutí: konec společné galerie — 25. 11. 2026
 
 Nový pokyn uživatele nahrazuje starší rozhodnutí uchovávat společnou galerii. Odkaz na vlastní živou aplikaci zůstává; video každé aplikace se nadále uchovává v jejím repozitáři. Pět serverových projektů nemá veřejně nasazenou živou verzi a nebude se tak prezentovat. Historické poznámky níže popisují předchozí stav.

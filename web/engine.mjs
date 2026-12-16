@@ -23,7 +23,7 @@ export function parseDate(value, format='auto') {
 
 export function parseMoney(value) {
   const s = String(value ?? '').trim().replace(/[ \u00a0\u202f]/g, '');
-  // Mixed separators and >2 decimal places are deliberately not guessed.
+  // U nejasných oddělovačů nebo více než dvou desetinných míst částku nehádáme.
   const m = /^(\d{1,8})(?:[,.](\d{1,2}))?$/.exec(s);
   if (!m) return null;
   const cents = Number(m[1]) * 100 + Number((m[2] ?? '').padEnd(2, '0'));
@@ -71,6 +71,8 @@ export function parseCSV(text, delimiter='auto') {
   });
 }
 
+// Tabulkový editor může i text s úvodními mezerami vyložit jako vzorec.
+// Apostrof přidáváme až při exportu, původní hodnoty zůstávají pro kontrolu.
 export function spreadsheetSafe(value) {
   const s = String(value ?? '');
   return /^[\s\u0000-\u001f]*[=+\-@]/u.test(s) || /^[\t\r\n]/.test(s) ? "'" + s : s;

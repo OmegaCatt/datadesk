@@ -1,3 +1,7 @@
+# Pracovní přehled a náhledy · 15. 12. 2026
+
+Aktuální ukázka v README vede přímo do aplikace. Návod ukazuje přechod od neshody k řádkům zdroje a exportu. Níže zůstávají historické záznamy.
+
 # Galerie portfolia odstraněna — 25. 11. 2026
 
 Na žádost uživatele byla samostatná společná galerie odebrána z tohoto repozitáře a veřejného sestavení. DataDesk má vlastní přímé živé demo; ostatní projekty mají své repozitáře, návody a samostatná videa. Sestavení maže také případnou starší kopii `dist/portfolio`. Původní záznamy níže popisují historický stav před touto změnou.
@@ -5,12 +9,6 @@ Na žádost uživatele byla samostatná společná galerie odebrána z tohoto re
 Místní ověření: 46 Node a 9 Python testů, kontrola syntaxe, sestavení bez galerie a tři skutečné browser sady (pracovní průchod/export, CSV formáty, XLSX import a odmítnutí vzorců). Stav nového GitHub CI a Pages se ověřuje zvlášť v pracovním protokolu.
 
 ---
-
-# VID-9: video v README — 16. 11. 2026
-
-[Video DataDesku](VIDEO.md), 47.40 s, Full HD / 25 fps, české titulky v obrazu, viditelná myš a skutečné kliknutí, žádná audio stopa. Klikací náhled a přímý MP4 odkaz jsou na začátku README před návodem k instalaci. Video předvádí původní řádky, kontrolní poznámku a ověřený pětilistý XLSX.
-
-Uživatel nyní výslovně povolil publikaci videí; dřívější odklad je nahrazený VID-9. Publikuje se pouze video, popisky, metadata a nahrávací skripty. Obchodní logika i původní veřejné portfolio zůstávají stejné. Přesný commit, vzdálené soubory a CI se ověřují po publikaci a zapisují do hlavního protokolu portfolia. Místní pracovní kopie obsahuje i další nezveřejňované soubory.
 
 # Návod ke spuštění pro netechnické zájemce - 12. 11. 2026
 

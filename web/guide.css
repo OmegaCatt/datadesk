@@ -1,24 +1,104 @@
-
-.has-guide{height:auto!important;min-height:70px;flex-wrap:wrap;row-gap:12px;padding-top:14px!important;padding-bottom:14px!important}
-.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center;flex-shrink:0}
-.guide-links button{font:600 12px/1.35 system-ui,sans-serif!important;letter-spacing:0!important;display:inline-flex;align-items:center;justify-content:center;min-height:36px;width:auto;max-width:100%;padding:8px 11px!important;border:1px solid #b6bdc3!important;border-radius:3px!important;background:#fff!important;color:#283440!important;box-shadow:none!important;transform:none!important;transition:none!important;cursor:pointer}
-#guide-dialog{box-sizing:border-box;width:min(700px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:calc(100dvh - 32px);margin:auto;padding:26px;border:1px solid #969fa7;border-radius:5px;background:#fff;color:#27323b;box-shadow:none;font:15px/1.6 system-ui,sans-serif;overflow:auto;letter-spacing:normal}
-#guide-dialog::backdrop{background:#18232c99;backdrop-filter:none}
-#guide-dialog *{box-sizing:border-box}
-#guide-dialog .guide-head{display:flex;justify-content:space-between;gap:16px;align-items:start}
-#guide-dialog h2{font:700 23px/1.25 system-ui,sans-serif;letter-spacing:-.3px;margin:0;color:#27323b}
-#guide-dialog button{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:normal;transition:none;transform:none;box-shadow:none;cursor:pointer;min-height:38px;border:1px solid #a7b1b8;border-radius:3px;padding:8px 12px;background:#fff;color:#283440;width:auto;margin:0}
-#guide-dialog .guide-close{font-size:23px;padding:0 10px;flex:none}
-#guide-dialog .guide-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d8dde1;padding:18px 0 14px}
-#guide-dialog .guide-tabs [aria-pressed=true]{background:#eaf0f3;border-color:#647581}
-#guide-dialog .guide-content{padding-top:6px;overflow-wrap:anywhere}
-#guide-dialog p{font:inherit;margin:14px 0;color:inherit}
-#guide-dialog .guide-purpose{font-weight:550}
-#guide-dialog ol{padding-left:23px;margin:16px 0}
-#guide-dialog li{padding-left:5px;margin:12px 0}
-#guide-dialog .guide-limit{font-size:13px;border-left:3px solid #9ba9b2;padding:8px 12px;background:#f3f5f6;color:#46535e}
-#guide-dialog .guide-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #d8dde1;padding-top:18px;margin-top:20px;flex-wrap:wrap}
-#guide-dialog a{font-size:13px;color:#244a67;text-decoration:underline}
-#guide-dialog .guide-start{background:#2c414f;color:white;border-color:#2c414f}
-#guide-dialog :focus-visible,.guide-links button:focus-visible{outline:3px solid #bf810c!important;outline-offset:3px}
-@media(max-width:800px){.has-guide .guide-links{margin-left:0;width:100%}.guide-links button{flex:1 1 auto}#guide-dialog{padding:18px;font-size:14px}#guide-dialog h2{font-size:20px}#guide-dialog .guide-foot{align-items:stretch;flex-direction:column}#guide-dialog .guide-start{width:100%}}
+:root {
+  --help-ink: #132e55;
+  --help-action: #174ab4;
+  --help-tint: #eaf2ff;
+  --help-rule: #c5d4eb;
+}
+/* Nápověda drží stejné pořadí ovládacích prvků i při změně šířky. */
+header.has-guide {
+  height: auto;
+  min-height: 64px;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding-block: 12px;
+}
+.has-guide .guide-links { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; max-width: 100%; }
+.has-guide .guide-links button, #guide-dialog button {
+  font: 600 0.84rem/1.35 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  padding: 8px 12px;
+  min-height: 38px;
+  min-width: 0;
+  width: auto;
+  border: 1px solid var(--help-rule);
+  border-radius: 6px;
+  background: white;
+  color: var(--help-ink);
+  cursor: pointer;
+  box-shadow: none;
+  white-space: normal;
+}
+.has-guide .guide-links button { font-size: 13px; }
+#guide-dialog {
+  box-sizing: border-box;
+  width: min(590px, calc(100vw - 24px));
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: white;
+  color: #242d34;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  box-shadow: 0 18px 62px #0e162a30;
+}
+#guide-dialog::backdrop { background: rgb(17 24 31 / 54%); backdrop-filter: none; }
+body:has(#guide-dialog[open]) { overflow: hidden; }
+#guide-dialog .guide-head, #guide-dialog .guide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 26px;
+}
+#guide-dialog .guide-head { background: var(--help-ink); color: white; }
+#guide-dialog h2 { font: 650 22px/1.25 "Segoe UI", system-ui, sans-serif; color: inherit; margin: 0; letter-spacing: -.02em; }
+#guide-dialog .guide-close { flex: 0 0 38px; padding: 0; color: white; border-color: #ffffff80; background: transparent; font-size: 23px; }
+#guide-dialog .guide-tabs { display: flex; gap: 16px; padding-inline: 26px; border-bottom: 1px solid var(--help-rule); }
+#guide-dialog .guide-tabs button { padding: 12px 0; background: transparent; border: 0; border-radius: 0; border-bottom: 2px solid transparent; color: #4b5560; }
+#guide-dialog .guide-tabs [aria-pressed=true] { border-color: var(--help-action); color: var(--help-action); }
+#guide-dialog .guide-content { padding: 20px 26px; }
+#guide-dialog p, #guide-dialog li { font-size: inherit; line-height: inherit; color: inherit; margin: 0; }
+#guide-dialog .guide-purpose { font-size: 17px; line-height: 1.4; color: var(--help-ink); font-weight: 600; }
+#guide-dialog :is(ol,ul) { display: grid; gap: 12px; margin: 18px 0; padding: 0 0 0 22px; }
+#guide-dialog li { padding-left: 6px; }
+#guide-dialog li::marker { font-weight: 700; color: var(--help-action); }
+#guide-dialog .guide-limit { font-size: 13px; padding: 12px 14px; background: var(--help-tint); color: var(--help-ink); border-radius: 6px; }
+#guide-dialog .guide-foot { border-top: 1px solid var(--help-rule); flex-wrap: wrap; background: white; }
+#guide-dialog a { color: var(--help-action); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#guide-dialog .guide-start { padding-inline: 20px; min-height: 42px; color: white; border-color: var(--help-action); background: var(--help-action); }
+:root { accent-color: var(--help-action); }
+::selection { color: #fff; background: var(--help-action); }
+:where(input,textarea) { caret-color: var(--help-action); }
+:where(td,output,time) { font-variant-numeric: tabular-nums; }
+body :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible {
+  outline: 3px solid var(--help-action);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#guide-dialog .guide-close:focus-visible { outline-color: white; }
+@media (max-width: 800px) {
+  header.has-guide .guide-links { width: 100%; margin-left: 0; }
+  .has-guide .guide-links button { flex: 1 1 110px; font-size: 12px; padding-inline: 6px; }
+}
+@media (max-width: 520px) {
+  #guide-dialog { font-size: 14px; }
+  #guide-dialog .guide-head, #guide-dialog .guide-foot, #guide-dialog .guide-content { padding: 14px 16px; }
+  #guide-dialog .guide-tabs { padding-inline: 16px; }
+  #guide-dialog h2 { font-size: 19px; }
+  #guide-dialog .guide-purpose { font-size: 16px; }
+  #guide-dialog .guide-foot { justify-content: center; }
+  #guide-dialog .guide-start { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  #guide-dialog { border: 1px solid CanvasText; }
+  #guide-dialog .guide-tabs [aria-pressed=true] { border-bottom-color: Highlight; }
+}
